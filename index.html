@@ -648,6 +648,10 @@
             line-height: 1.5;
         }
 
+        /* Internship fees embed */
+        .fees-embed { width: 100%; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 4px 16px -4px rgba(15,23,42,.12); }
+        .fees-embed iframe { width: 100%; height: 620px; border: 0; display: block; }
+        @media (max-width: 600px) { .fees-embed iframe { height: 460px; } }
         /* About Us certificates + lightbox */
         .cert-row { display: flex; flex-wrap: nowrap; gap: 16px; justify-content: center; align-items: stretch; margin: 0 0 2rem; }
         .cert-item { flex: 1 1 0; min-width: 0; margin: 0; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: 0 4px 16px -4px rgba(15,23,42,.12); transition: transform .2s ease, box-shadow .2s ease; display: flex; align-items: center; justify-content: center; }
@@ -1327,13 +1331,28 @@
                 </div>
 
                 <!-- OCCUPATIONAL FIELDS -->
-                <div class="campusa-section" style="border-bottom: none;">
+                <div class="campusa-section">
                     <h3 class="section-heading"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a2c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 17 H22"/><path d="M4 17 V11 Q12 1 20 11 V17"/><path d="M8 17 V9.5"/><path d="M12 17 V6"/><path d="M16 17 V9.5"/></svg></span>
                         <i class="fa-solid fa-layer-group"></i>
                         <span data-i18n="intern_cat_heading">Occupational Fields</span>
                     </h3>
                     <p style="line-height: 1.6;" data-i18n="intern_cat_desc">
                         Internships are available in areas such as Management, Business &amp; Finance, Hospitality &amp; Tourism, Arts &amp; Culture, Information Media &amp; Communications, Education &amp; Social Services, and the Sciences &amp; Engineering.
+                    </p>
+                </div>
+
+                <!-- FEES -->
+                <div class="campusa-section" id="intern-fees" style="border-bottom: none;">
+                    <h3 class="section-heading">
+                        <i class="fa-solid fa-euro-sign"></i>
+                        <span data-i18n="intern_fees_heading">Fees</span>
+                    </h3>
+                    <p style="line-height: 1.6; margin-bottom: 1rem;" data-i18n="intern_fees_desc">2027 pricing for the BridgeUSA Intern &amp; Trainee program (Slovakia).</p>
+                    <div class="fees-embed">
+                        <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fborax9%2Fdotaltai%2Fmain%2Fimages%2F2027%2520Pricing%2520ADOT%2520Education%2520BridgeUSA%2520InternTrainee%2520Slovakia.xlsx" title="2027 Pricing ADOT Education BridgeUSA Intern Trainee Slovakia" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                    <p style="margin-top: 1rem; text-align: center;">
+                        <a class="cv-pill" href="https://raw.githubusercontent.com/borax9/dotaltai/main/images/2027%20Pricing%20ADOT%20Education%20BridgeUSA%20InternTrainee%20Slovakia.xlsx" target="_blank" rel="noopener" download><i class="fa-solid fa-download"></i> <span data-i18n="intern_fees_download">Download pricing (Excel)</span></a>
                     </p>
                 </div>
 
@@ -2185,6 +2204,9 @@
                 intern_elig_li1: "Currently enrolled and pursuing studies at a foreign degree- or certificate-granting post-secondary institution.",
                 intern_elig_li2: "Or graduated from such an institution no more than 12 months before the program start date.",
                 intern_cat_heading: "Occupational Fields",
+                intern_fees_heading: "Fees",
+                intern_fees_desc: "2027 pricing for the BridgeUSA Intern & Trainee program (Slovakia).",
+                intern_fees_download: "Download pricing (Excel)",
                 intern_cat_desc: "Internships are available in areas such as Management, Business &amp; Finance, Hospitality &amp; Tourism, Arts &amp; Culture, Information Media &amp; Communications, Education &amp; Social Services, and the Sciences &amp; Engineering.",
                 nav_about: "About Us",
                 nav_apply: "Apply Now",
@@ -2330,6 +2352,9 @@
                 intern_elig_li1: "Estar matriculado a tempo inteiro num estabelecimento de ensino pós-secundário estrangeiro que conceda diploma ou certificado.",
                 intern_elig_li2: "Ou ter concluído esse curso há não mais de 12 meses antes da data de início do programa.",
                 intern_cat_heading: "Áreas Profissionais",
+                intern_fees_heading: "Taxas",
+                intern_fees_desc: "Preços de 2027 do programa BridgeUSA Intern & Trainee (Eslováquia).",
+                intern_fees_download: "Descarregar preços (Excel)",
                 intern_cat_desc: "Os estágios estão disponíveis em áreas como Gestão, Negócios e Finanças, Hotelaria e Turismo, Artes e Cultura, Comunicação e Media, Educação e Serviços Sociais, e Ciências e Engenharia.",
                 nav_about: "Sobre Nós",
                 nav_apply: "Candidatar Agora",
@@ -2474,6 +2499,9 @@
                 intern_elig_li1: "Byť zapísaný na štúdium na zahraničnej vysokej škole alebo inštitúcii poskytujúcej diplom či certifikát.",
                 intern_elig_li2: "Alebo ukončiť takéto štúdium najviac 12 mesiacov pred začiatkom programu.",
                 intern_cat_heading: "Odborné oblasti",
+                intern_fees_heading: "Poplatky",
+                intern_fees_desc: "Cenník na rok 2027 pre program BridgeUSA Intern & Trainee (Slovensko).",
+                intern_fees_download: "Stiahnuť cenník (Excel)",
                 intern_cat_desc: "Stáže sú dostupné v oblastiach ako manažment, obchod a financie, pohostinstvo a cestovný ruch, umenie a kultúra, komunikácia a médiá, vzdelávanie a sociálne služby, a vedy a inžinierstvo.",
                 nav_about: "O nás",
                 nav_apply: "Prihlásiť sa",
@@ -2618,6 +2646,9 @@
                 intern_elig_li1: "Aktuell in Vollzeit an einer ausländischen Hochschule oder Bildungseinrichtung mit Abschluss- oder Zertifikatsprogramm eingeschrieben.",
                 intern_elig_li2: "Oder dort maximal 12 Monate vor Programmbeginn abgeschlossen.",
                 intern_cat_heading: "Fachbereiche",
+                intern_fees_heading: "Gebühren",
+                intern_fees_desc: "Preise 2027 für das BridgeUSA Intern & Trainee Programm (Slowakei).",
+                intern_fees_download: "Preisliste herunterladen (Excel)",
                 intern_cat_desc: "Praktika sind u. a. in den Bereichen Management, Wirtschaft &amp; Finanzen, Gastgewerbe &amp; Tourismus, Kunst &amp; Kultur, Medien &amp; Kommunikation, Bildung &amp; Soziales sowie Naturwissenschaften &amp; Technik verfügbar.",
                 nav_about: "Über Uns",
                 nav_apply: "Jetzt Bewerben",
