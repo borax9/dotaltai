@@ -648,6 +648,16 @@
             line-height: 1.5;
         }
 
+        /* About Us certificates + lightbox */
+        .cert-row { display: flex; flex-wrap: nowrap; gap: 16px; justify-content: center; align-items: stretch; margin: 0 0 2rem; }
+        .cert-item { flex: 1 1 0; min-width: 0; margin: 0; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: 0 4px 16px -4px rgba(15,23,42,.12); transition: transform .2s ease, box-shadow .2s ease; display: flex; align-items: center; justify-content: center; }
+        .cert-item:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -6px rgba(15,23,42,.22); }
+        .cert-item img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        @media (max-width: 600px) { .cert-row { gap: 8px; } .cert-item { border-radius: 8px; } }
+        .img-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 100000; padding: 24px; cursor: zoom-out; }
+        .img-lightbox.open { display: flex; }
+        .img-lightbox img { max-width: 96vw; max-height: 92vh; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+        .img-lightbox-close { position: absolute; top: 14px; right: 22px; color: #fff; font-size: 2.4rem; line-height: 1; cursor: pointer; }
         /* Modal Styles */
         .modal {
             display: none;
@@ -1580,6 +1590,12 @@
                     <p data-i18n="exp_desc" style="margin-bottom: 2rem;">
                         Our J-1 program and mobility consultancy journey began in 2018. Over the years, we have built trusted partnerships and led volunteering projects in Portugal. With our regional hubs in Lisbon and Bratislava, we ensure quick administrative responses and hands-on guidance for all candidates.
                     </p>
+
+                    <div class="cert-row">
+                        <figure class="cert-item"><img src="https://raw.githubusercontent.com/borax9/dotaltai/main/images/camp1.png" alt="CampUSA Certificate 1" loading="lazy" data-name="camp1" data-exts="png,jpg,jpeg,JPG,PNG,JPEG,webp,jfif" data-try="0" onerror="certFallback(this)" onclick="openImgLightbox(this)"></figure>
+                        <figure class="cert-item"><img src="https://raw.githubusercontent.com/borax9/dotaltai/main/images/camp2.png" alt="CampUSA Certificate 2" loading="lazy" data-name="camp2" data-exts="png,jpg,jpeg,JPG,PNG,JPEG,webp,jfif" data-try="0" onerror="certFallback(this)" onclick="openImgLightbox(this)"></figure>
+                        <figure class="cert-item"><img src="https://raw.githubusercontent.com/borax9/dotaltai/main/images/CC%20Certificate%202026.png" alt="CC Certificate 2026" loading="lazy" onclick="openImgLightbox(this)"></figure>
+                    </div>
                 </div>
             </div>
 
@@ -2005,6 +2021,36 @@
             <p>&copy; 2024-2026 ADOT Education Events Consulting - All rights reserved. | <a href="https://www.dotaltai.org" target="_blank" style="color: #c9d9a8; text-decoration: none;">dotaltai.org</a></p>
         </div>
     </footer>
+
+    <!-- IMAGE LIGHTBOX -->
+    <div id="imgLightbox" class="img-lightbox" onclick="closeImgLightbox()">
+        <span class="img-lightbox-close" aria-label="Close">&times;</span>
+        <img id="imgLightboxImg" src="" alt="">
+    </div>
+    <script>
+        function certFallback(img) {
+            var exts = (img.getAttribute('data-exts') || '').split(',');
+            var n = parseInt(img.getAttribute('data-try') || '0', 10) + 1;
+            if (n < exts.length) {
+                img.setAttribute('data-try', n);
+                img.src = 'https://raw.githubusercontent.com/borax9/dotaltai/main/images/' + img.getAttribute('data-name') + '.' + exts[n];
+            } else {
+                img.onerror = null;
+                img.closest('figure').style.display = 'none';
+            }
+        }
+        function openImgLightbox(img) {
+            var box = document.getElementById('imgLightbox');
+            var big = document.getElementById('imgLightboxImg');
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt || '';
+            box.classList.add('open');
+        }
+        function closeImgLightbox() {
+            document.getElementById('imgLightbox').classList.remove('open');
+        }
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeImgLightbox(); });
+    </script>
 
     <!-- MODAL FORM -->
     <div id="applicationModal" class="modal">
