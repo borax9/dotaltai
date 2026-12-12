@@ -679,7 +679,9 @@
             border-radius: 0 0 28px 28px;
         }
         #page-intern .campusa-hero.intern-hero::before { inset: 10px; border: 1px solid rgba(245,166,35,.28); }
-        .intern-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: .9rem; }
+        .intern-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 1.1rem; }
+        .intern-brand::after { content: ""; width: 46px; height: 2px; background: #f5a623; border-radius: 2px; margin-top: 4px; }
+        #page-intern .intern-hero .hero-badge { display: flex !important; width: fit-content; margin-left: auto; margin-right: auto; }
         .intern-logo-card { background: #fff; border-radius: 12px; padding: 6px 12px; display: inline-flex; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
         .intern-logo-card img { height: 40px; width: auto; display: block; }
         .intern-brand-name { font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: .22em; font-size: .9rem; color: #f5a623; }
@@ -1342,8 +1344,8 @@
         <!-- HERO SECTION -->
         <section class="campusa-hero intern-hero">
             <div class="intern-brand">
-                <span class="intern-logo-card"><img src="https://raw.githubusercontent.com/borax9/campusa/main/images/logoadot.png" alt="ADOT Logo" onerror="this.onerror=null; this.src='images/logoadot.png';"></span>
                 <span class="intern-brand-name">ADOT EDUCATION</span>
+                <span class="intern-logo-card"><img src="https://raw.githubusercontent.com/borax9/campusa/main/images/logoadot.png" alt="ADOT Logo" onerror="this.onerror=null; this.src='images/logoadot.png';"></span>
             </div>
             <div class="hero-badge">
                 <i class="fa-solid fa-briefcase"></i>
