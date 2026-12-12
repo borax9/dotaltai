@@ -670,6 +670,31 @@
         .fees-notes { margin: 0; padding-left: 20px; font-size: .88rem; line-height: 1.6; color: #334155; }
         .fees-notes li { margin-bottom: 6px; }
         @media (max-width: 600px) { .fees-ods { padding: 12px; } }
+
+        /* ===== Intern page: compact poster-themed hero + compact info ===== */
+        #page-intern .campusa-hero.intern-hero {
+            background: radial-gradient(120% 140% at 80% 0%, #1d3f66 0%, #0e2340 45%, #091731 100%) !important;
+            padding: 2rem 1.25rem 4.2rem !important;
+            margin-bottom: -2.6rem !important;
+            border-radius: 0 0 28px 28px;
+        }
+        #page-intern .campusa-hero.intern-hero::before { inset: 10px; border: 1px solid rgba(245,166,35,.28); }
+        .intern-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: .9rem; }
+        .intern-logo-card { background: #fff; border-radius: 12px; padding: 6px 12px; display: inline-flex; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+        .intern-logo-card img { height: 40px; width: auto; display: block; }
+        .intern-brand-name { font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: .22em; font-size: .9rem; color: #f5a623; }
+        #page-intern .intern-hero .hero-badge { background: rgba(245,166,35,.14) !important; border-color: rgba(245,166,35,.55) !important; color: #ffd48a !important; margin-bottom: .8rem; padding: 6px 16px; font-size: .8rem; }
+        #page-intern .intern-hero h1 { font-size: clamp(1.8rem, 4.2vw, 2.7rem) !important; margin-bottom: .6rem; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+        #page-intern .intern-hero p { font-size: 1rem; max-width: 640px; line-height: 1.55; color: #cfd9e8 !important; }
+        .intern-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+        .intern-chips span { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.07); color: #e8eef7; border-radius: 999px; padding: 4px 14px; font-size: .78rem; font-weight: 600; }
+        .intern-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        .intern-info > .campusa-section { padding: .8rem 0 !important; margin: 0 !important; border-bottom: none !important; }
+        .intern-info > .campusa-section:first-child { grid-column: 1 / -1; padding-bottom: 0 !important; }
+        .intern-info p { font-size: .9rem !important; line-height: 1.55 !important; margin: 0 !important; }
+        .intern-info .section-heading { font-size: 1.02rem !important; margin-bottom: .5rem !important; }
+        .intern-info .custom-list li { font-size: .9rem; line-height: 1.5; margin-bottom: .35rem; }
+        @media (max-width: 700px) { .intern-info { grid-template-columns: 1fr; } #page-intern .campusa-hero.intern-hero { padding: 1.6rem 1rem 3.6rem !important; } }
         /* About Us certificates + lightbox */
         .cert-row { display: flex; flex-wrap: nowrap; gap: 16px; justify-content: center; align-items: stretch; margin: 0 0 2rem; }
         .cert-item { flex: 1 1 0; min-width: 0; margin: 0; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: 0 4px 16px -4px rgba(15,23,42,.12); transition: transform .2s ease, box-shadow .2s ease; display: flex; align-items: center; justify-content: center; }
@@ -1315,7 +1340,11 @@
     <!-- PAGE 4: INTERN PROFESSIONAL TRAINING -->
     <div id="page-intern" class="page-view">
         <!-- HERO SECTION -->
-        <section class="campusa-hero">
+        <section class="campusa-hero intern-hero">
+            <div class="intern-brand">
+                <span class="intern-logo-card"><img src="https://raw.githubusercontent.com/borax9/campusa/main/images/logoadot.png" alt="ADOT Logo" onerror="this.onerror=null; this.src='images/logoadot.png';"></span>
+                <span class="intern-brand-name">ADOT EDUCATION</span>
+            </div>
             <div class="hero-badge">
                 <i class="fa-solid fa-briefcase"></i>
                 <span data-i18n="intern_hero_badge">J-1 Intern Professional Training</span>
@@ -1324,41 +1353,12 @@
             <p data-i18n="intern_hero_desc">
                 Gain practical experience in U.S. business practices in your chosen occupational field, while experiencing American culture.
             </p>
+            <div class="intern-chips"><span>BridgeUSA</span><span>CIEE</span><span>J-1 Intern</span></div>
         </section>
 
         <!-- MAIN CONTENT CARD -->
         <div class="content-container">
             <div class="campusa-card">
-
-                <div class="campusa-section">
-                    <p style="line-height: 1.6; font-size: 1.05rem; color: #334155;" data-i18n="intern_intro">
-                        The Intern Professional Training program is designed for foreign college and university students and recent graduates who want to gain exposure to U.S. culture and hands-on experience in U.S. workplaces in their chosen field. Placements are arranged through a designated J-1 program sponsor, and ADOT supports candidates throughout the process.
-                    </p>
-                </div>
-
-                <!-- ELIGIBILITY -->
-                <div class="campusa-section">
-                    <h3 class="section-heading"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="2.86" width="30" height="1.54" fill="#b22234"/><rect y="5.71" width="30" height="1.54" fill="#b22234"/><rect y="8.57" width="30" height="1.54" fill="#b22234"/><rect y="11.43" width="30" height="1.54" fill="#b22234"/><rect y="14.29" width="30" height="1.54" fill="#b22234"/><rect y="17.14" width="30" height="1.54" fill="#b22234"/><rect width="13" height="10.8" fill="#3c3b6e"/><circle cx="1.5" cy="1.4" r=".55" fill="#fff"/><circle cx="3.7" cy="1.4" r=".55" fill="#fff"/><circle cx="5.9" cy="1.4" r=".55" fill="#fff"/><circle cx="8.1" cy="1.4" r=".55" fill="#fff"/><circle cx="10.3" cy="1.4" r=".55" fill="#fff"/><circle cx="1.5" cy="3.4" r=".55" fill="#fff"/><circle cx="3.7" cy="3.4" r=".55" fill="#fff"/><circle cx="5.9" cy="3.4" r=".55" fill="#fff"/><circle cx="8.1" cy="3.4" r=".55" fill="#fff"/><circle cx="10.3" cy="3.4" r=".55" fill="#fff"/><circle cx="1.5" cy="5.4" r=".55" fill="#fff"/><circle cx="3.7" cy="5.4" r=".55" fill="#fff"/><circle cx="5.9" cy="5.4" r=".55" fill="#fff"/><circle cx="8.1" cy="5.4" r=".55" fill="#fff"/><circle cx="10.3" cy="5.4" r=".55" fill="#fff"/><circle cx="1.5" cy="7.4" r=".55" fill="#fff"/><circle cx="3.7" cy="7.4" r=".55" fill="#fff"/><circle cx="5.9" cy="7.4" r=".55" fill="#fff"/><circle cx="8.1" cy="7.4" r=".55" fill="#fff"/><circle cx="10.3" cy="7.4" r=".55" fill="#fff"/></svg></span>
-                        <i class="fa-solid fa-user-graduate"></i>
-                        <span data-i18n="intern_elig_heading">Who Can Apply</span>
-                    </h3>
-                    <ul class="custom-list">
-                        <li data-i18n="intern_elig_li1">Currently enrolled and pursuing studies at a foreign degree- or certificate-granting post-secondary institution.</li>
-                        <li data-i18n="intern_elig_li2">Or graduated from such an institution no more than 12 months before the program start date.</li>
-                    </ul>
-                </div>
-
-                <!-- OCCUPATIONAL FIELDS -->
-                <div class="campusa-section">
-                    <h3 class="section-heading"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a2c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 17 H22"/><path d="M4 17 V11 Q12 1 20 11 V17"/><path d="M8 17 V9.5"/><path d="M12 17 V6"/><path d="M16 17 V9.5"/></svg></span>
-                        <i class="fa-solid fa-layer-group"></i>
-                        <span data-i18n="intern_cat_heading">Occupational Fields</span>
-                    </h3>
-                    <p style="line-height: 1.6;" data-i18n="intern_cat_desc">
-                        Internships are available in areas such as Management, Business &amp; Finance, Hospitality &amp; Tourism, Arts &amp; Culture, Information Media &amp; Communications, Education &amp; Social Services, and the Sciences &amp; Engineering.
-                    </p>
-                </div>
-
 
                 <!-- OPEN POSITIONS -->
                 <div class="campusa-section" id="intern-positions">
@@ -1401,6 +1401,38 @@
                             <img src="https://raw.githubusercontent.com/borax9/dotaltai/main/images/seaisland-culinary-intern-poster.png" alt="Sea Island Culinary Intern Poster" loading="lazy" onclick="openImgLightbox(this)">
                         </figure>
                     </div>
+                </div>
+
+                <!-- PROGRAM INFO (compact) -->
+                <div class="intern-info">
+                <div class="campusa-section">
+                    <p style="line-height: 1.6; font-size: 1.05rem; color: #334155;" data-i18n="intern_intro">
+                        The Intern Professional Training program is designed for foreign college and university students and recent graduates who want to gain exposure to U.S. culture and hands-on experience in U.S. workplaces in their chosen field. Placements are arranged through a designated J-1 program sponsor, and ADOT supports candidates throughout the process.
+                    </p>
+                </div>
+
+                <!-- ELIGIBILITY -->
+                <div class="campusa-section">
+                    <h3 class="section-heading"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="2.86" width="30" height="1.54" fill="#b22234"/><rect y="5.71" width="30" height="1.54" fill="#b22234"/><rect y="8.57" width="30" height="1.54" fill="#b22234"/><rect y="11.43" width="30" height="1.54" fill="#b22234"/><rect y="14.29" width="30" height="1.54" fill="#b22234"/><rect y="17.14" width="30" height="1.54" fill="#b22234"/><rect width="13" height="10.8" fill="#3c3b6e"/><circle cx="1.5" cy="1.4" r=".55" fill="#fff"/><circle cx="3.7" cy="1.4" r=".55" fill="#fff"/><circle cx="5.9" cy="1.4" r=".55" fill="#fff"/><circle cx="8.1" cy="1.4" r=".55" fill="#fff"/><circle cx="10.3" cy="1.4" r=".55" fill="#fff"/><circle cx="1.5" cy="3.4" r=".55" fill="#fff"/><circle cx="3.7" cy="3.4" r=".55" fill="#fff"/><circle cx="5.9" cy="3.4" r=".55" fill="#fff"/><circle cx="8.1" cy="3.4" r=".55" fill="#fff"/><circle cx="10.3" cy="3.4" r=".55" fill="#fff"/><circle cx="1.5" cy="5.4" r=".55" fill="#fff"/><circle cx="3.7" cy="5.4" r=".55" fill="#fff"/><circle cx="5.9" cy="5.4" r=".55" fill="#fff"/><circle cx="8.1" cy="5.4" r=".55" fill="#fff"/><circle cx="10.3" cy="5.4" r=".55" fill="#fff"/><circle cx="1.5" cy="7.4" r=".55" fill="#fff"/><circle cx="3.7" cy="7.4" r=".55" fill="#fff"/><circle cx="5.9" cy="7.4" r=".55" fill="#fff"/><circle cx="8.1" cy="7.4" r=".55" fill="#fff"/><circle cx="10.3" cy="7.4" r=".55" fill="#fff"/></svg></span>
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span data-i18n="intern_elig_heading">Who Can Apply</span>
+                    </h3>
+                    <ul class="custom-list">
+                        <li data-i18n="intern_elig_li1">Currently enrolled and pursuing studies at a foreign degree- or certificate-granting post-secondary institution.</li>
+                        <li data-i18n="intern_elig_li2">Or graduated from such an institution no more than 12 months before the program start date.</li>
+                    </ul>
+                </div>
+
+                <!-- OCCUPATIONAL FIELDS -->
+                <div class="campusa-section">
+                    <h3 class="section-heading"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a2c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 17 H22"/><path d="M4 17 V11 Q12 1 20 11 V17"/><path d="M8 17 V9.5"/><path d="M12 17 V6"/><path d="M16 17 V9.5"/></svg></span>
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span data-i18n="intern_cat_heading">Occupational Fields</span>
+                    </h3>
+                    <p style="line-height: 1.6;" data-i18n="intern_cat_desc">
+                        Internships are available in areas such as Management, Business &amp; Finance, Hospitality &amp; Tourism, Arts &amp; Culture, Information Media &amp; Communications, Education &amp; Social Services, and the Sciences &amp; Engineering.
+                    </p>
+                </div>
                 </div>
 
                 <!-- FEES -->
