@@ -1262,7 +1262,7 @@
             
             <div class="nav-links-group">
                 <a href="#" class="nav-link-item active-link" id="nav-home" onclick="switchPage('home'); return false;" data-i18n="nav_home">Home</a>
-                <a href="#" class="nav-link-item" id="nav-intern" onclick="switchPage('intern'); return false;" data-i18n="nav_intern">Internships</a>
+                <a href="/internships" class="nav-link-item" id="nav-intern" onclick="switchPage('intern'); return false;" data-i18n="nav_intern">Internships</a>
                 <a href="#" class="nav-link-item" id="nav-dino" onclick="switchPage('dino'); return false;" data-i18n="nav_dino">DinoCamp</a>
                 <a href="#" class="nav-link-item" id="nav-about" onclick="switchPage('about'); return false;" data-i18n="nav_about">About Us</a>
             </div>
@@ -2851,23 +2851,25 @@
                 document.getElementById('nav-about').classList.add('active-link');
             }
             var meta = {
-                home:   ['DinoCamp Portugal & BridgeUSA Internships | ADOT Education Events Consulting', ''],
-                intern: ['Internships & European Volunteering (ESC) | ADOT', 'internships'],
-                dino:   ['DinoCamp Portugal: Dinosaur & Paleontology Camp for Ages 7-70 | ADOT', 'dinocamp'],
-                about:  ['About Us | ADOT Education Events Consulting', 'about']
+                home:   ['DinoCamp Portugal & BridgeUSA Internships | ADOT Education Events Consulting', '/'],
+                intern: ['Internships & European Volunteering (ESC) | ADOT', '/internships'],
+                dino:   ['DinoCamp Portugal: Dinosaur & Paleontology Camp for Ages 7-70 | ADOT', '#dinocamp'],
+                about:  ['About Us | ADOT Education Events Consulting', '#about']
             };
             if (meta[pageId]) {
                 document.title = meta[pageId][0];
-                try { history.replaceState(null, '', meta[pageId][1] ? '#' + meta[pageId][1] : location.pathname + location.search); } catch (e) {}
+                try { history.replaceState(null, '', meta[pageId][1]); } catch (e) {}
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Open the right page when a shared link such as /#dinocamp is used
+        // Open the right page when a shared link such as /internships or /#dinocamp is used
         document.addEventListener('DOMContentLoaded', function () {
             var map = { internships: 'intern', dinocamp: 'dino', about: 'about' };
             var h = (location.hash || '').replace('#', '');
-            if (map[h]) switchPage(map[h]);
+            var path = (location.pathname || '').replace(/^\/+|\/+$/g, '');
+            if (map[path]) switchPage(map[path]);
+            else if (map[h]) switchPage(map[h]);
         });
 
         // Modal Controls

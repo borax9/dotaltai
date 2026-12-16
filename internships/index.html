@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internships &amp; European Volunteering (ESC) | ADOT</title>
+    <meta name="description" content="BridgeUSA internship and trainee programs and European Volunteering Program projects with ADOT Education Events Consulting.">
+    <link rel="canonical" href="https://www.dotaltai.org/internships">
+</head>
+<body>
+    <script>
+        // Serve the main site at the clean /internships address (no hash),
+        // opening the Internships page. Content stays maintained in /index.html.
+        fetch('/', { credentials: 'same-origin' })
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var base = doc.createElement('base');
+                base.href = '/';
+                doc.head.prepend(base);
+                var scripts = Array.prototype.slice.call(doc.querySelectorAll('script'));
+                scripts.forEach(function (s) { s.remove(); });
+                document.documentElement.replaceWith(doc.documentElement);
+                scripts.forEach(function (old) {
+                    var s = document.createElement('script');
+                    Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+                    s.textContent = old.textContent;
+                    document.body.appendChild(s);
+                });
+                document.dispatchEvent(new Event('DOMContentLoaded'));
+                if (typeof switchPage === 'function') switchPage('intern');
+            })
+            .catch(function () { location.replace('/#internships'); });
+    </script>
+</body>
+</html>
