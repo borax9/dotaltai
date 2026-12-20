@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://www.dotaltai.org/sitemap.xml
+Sitemap: https://dotaltai.org/sitemap.xml
