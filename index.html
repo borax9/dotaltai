@@ -680,6 +680,15 @@
 .earnings-grid b { display:block; font-size:1.35rem; color:#fff; margin-bottom:5px; }
 .earnings-grid span, .earnings-math p { font-size:.9rem; line-height:1.6; color:#cde4ee; }
 @media (max-width:720px){ .earnings-grid{grid-template-columns:1fr;} }
+.pay-steps{background:#fff;border:2px solid #0d2a47;border-radius:14px;padding:20px;margin:14px 0}
+.pay-steps h6{color:#0d2a47;font-size:1.2rem;margin:0 0 6px}
+.pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.pay-grid div{background:#eef6f7;border-radius:10px;padding:14px}
+.pay-grid i{display:flex;width:30px;height:30px;border-radius:50%;background:#f5a623;color:#0d2a47;font-style:normal;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.pay-grid b{display:block;color:#0d2a47;font-size:1.2rem;margin-bottom:5px}
+.pay-grid span,.pay-steps p{font-size:.9rem;line-height:1.6;color:#334155}
+@media(max-width:820px){.pay-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pay-grid{grid-template-columns:1fr}}
 
         @media (max-width: 600px) { .fees-ods { padding: 12px; } }
 
@@ -1523,7 +1532,8 @@
 <tr><td class="fee-k">Rodinní príslušníci J-2</td><td class="fee-n">Písomná ponuka</td><td class="fee-d">Potvrdené pred každým záväzným krokom.</td></tr>
 </tbody></table></div>
 <p style="font-size:.9rem;line-height:1.65;color:#334155">Letenky, ubytovanie, doprava, strava a osobné náklady nie sú zahrnuté. Pri príchode počítajte aspoň s 1 500 USD dostupných prostriedkov na prvé životné náklady. Príklad: Intern na 12 mesiacov s placementom je <strong>4 650 EUR a 405 USD</strong> vládnych poplatkov, bez cesty a životných nákladov.</p>
-<h5 class="fees-sec">Splátkový plán</h5><ul class="fees-notes">
+<h5 class="fees-sec">Splátkový plán</h5><div class="pay-steps"><h6>Ako platíte. Jednoducho, krok za krokom.</h6><p>Príklad: Intern na 12 mesiacov vrátane placementu, spolu <strong>4 650 EUR a 405 USD</strong> vládnych poplatkov. Žiadna hlavná platba pred reálnou ponukou.</p><div class="pay-grid"><div><i>1</i><b>Teraz: 300 EUR</b><span>Záloha pri prihláške. Skontrolujeme, či spĺňate podmienky. Ak nie, alebo ak CIEE nevie predložiť zodpovedajúcu pozíciu, zálohu vrátime.</span></div><div><i>2</i><b>Po podpísanej ponuke: 2 025 EUR</b><span>Až keď uvidíte reálnu pozíciu, odmenu a tréningový plán a ponuku prijmete. Predtým neplatíte nič ďalšie.</span></div><div><i>3</i><b>Pred DS-2019: 2 325 EUR</b><span>Zvyšok ceny programu pred vyžiadaním formulára DS-2019. Ak to čas dovoľuje, v dvoch splátkach po 1 162,50 EUR.</span></div><div><i>4</i><b>Vládne poplatky: 405 USD</b><span>V rovnakej fáze ako DS-2019. SEVIS 220 USD a vízový poplatok 185 USD, v úradnej výške v deň platby.</span></div></div><p><strong>Spolu ADOT: 300 + 2 025 + 2 325 = 4 650 EUR.</strong> Letenka, ubytovanie a životné náklady nie sú v cene. Pri inej dĺžke alebo pri Trainee dostanete pred zálohou písomnú ponuku s rovnakými krokmi a presnými sumami. Cena v podpísanej písomnej ponuke je záväzná a nemení sa.</p></div>
+<ul class="fees-notes">
 <li><strong>1. Záloha 300 EUR</strong> na prihlášku a posúdenie. Vráti sa, ak nespĺňate podmienky alebo CIEE nevie predložiť zodpovedajúcu pozíciu.</li>
 <li><strong>2. Hlavná platba po podpísanej ponuke.</strong> Po prijatí podpísanej ponuky a tréningového plánu je splatných 50 percent celkovej ceny mínus záloha.</li>
 <li><strong>3. Zvyšok pred vyžiadaním DS-2019,</strong> ak to čas dovoľuje v dvoch rovnakých splátkach. Vládne poplatky sa platia v tejto fáze v úradnej výške.</li>
